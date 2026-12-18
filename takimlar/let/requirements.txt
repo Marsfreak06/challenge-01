@@ -1,0 +1,1 @@
+# Referans ortamda numpy ve onnxruntime (TIDL EP ile) hazır gelir; ek paket yok.

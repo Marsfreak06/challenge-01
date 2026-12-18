@@ -1,0 +1,59 @@
+{
+  "model": "WDCNN (Zhang vd., 2017)",
+  "dogrulama_makro_f1": 0.9246,
+  "siniflar": [
+    "saglikli",
+    "dengesizlik",
+    "asiri_yuk"
+  ],
+  "karisiklik_matrisi": [
+    [
+      58,
+      0,
+      0
+    ],
+    [
+      0,
+      46,
+      12
+    ],
+    [
+      0,
+      1,
+      57
+    ]
+  ],
+  "egitim_kayitlari": [
+    "o2_kayit_004.csv",
+    "o2_kayit_001.csv",
+    "o2_kayit_005.csv",
+    "o1_kayit_004.csv",
+    "o2_kayit_002.csv",
+    "o1_kayit_002.csv",
+    "o1_kayit_003.csv",
+    "o2_kayit_002.csv",
+    "o2_kayit_003.csv",
+    "o1b_kayit_001.csv",
+    "o1b_kayit_005.csv",
+    "o2_kayit_001.csv",
+    "o1b_kayit_002.csv",
+    "o2_kayit_005.csv",
+    "o2_kayit_004.csv",
+    "o2_kayit_005.csv",
+    "o2_kayit_003.csv",
+    "o1_kayit_003.csv",
+    "o2_kayit_001.csv",
+    "o1_kayit_002.csv",
+    "o1_kayit_005.csv"
+  ],
+  "dogrulama_kayitlari": [
+    "o1_kayit_005.csv",
+    "o2_kayit_003.csv",
+    "o2_kayit_004.csv",
+    "o1b_kayit_003.csv",
+    "o1_kayit_004.csv",
+    "o2_kayit_002.csv"
+  ],
+  "parametre_sayisi": 130403,
+  "tohum": 42
+}
