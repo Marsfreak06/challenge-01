@@ -24,7 +24,8 @@ sys.path.insert(0, str(KOK / "src"))
 from degerlendir import oturum_ac  # noqa: E402
 from onisleme import ADIM, FS, PENCERE, kayit_oku, model_girdisi  # noqa: E402
 
-ETIKET = {"saglikli": "Sağlıklı", "dengesizlik": "Dengesizlik", "asiri_yuk": "Aşırı yük"}
+ETIKET = {"saglikli": "Sağlıklı", "dengesizlik": "Dengesizlik", "asiri_yuk": "Aşırı yük", "motor_duruyor": "Motor duruyor"}
+DURMA_MA = 5.0   # son 0.5 s ortalama akım bunun altındaysa motor dönmüyor: model sınıflandırma yapmaz
 durum = {"sinif": "-", "olasiliklar": {}, "gecikme_ms": 0.0, "akim_ma": 0.0, "dalga": [],
          "hizlandirici": "", "kaynak": "", "fs": FS, "alarm": False, "zaman": 0.0, "sayac": 0}
 kilit = threading.Lock()
@@ -89,11 +90,13 @@ def calis(kaynak, sess, siniflar, guven):
         p = np.mean(gecmis, axis=0)
         k = int(p.argmax())
         sinif = siniflar[k] if p[k] >= guven else "belirsiz"
+        if abs(w[-ADIM:].mean()) * 1000 < DURMA_MA:   # model yalnız dönen motorda eğitildi
+            sinif = "motor_duruyor"; gecmis.clear(); p = np.zeros(len(siniflar))
         with kilit:
             durum.update(sinif=sinif, olasiliklar={s: round(float(q), 3) for s, q in zip(siniflar, p)},
                          gecikme_ms=round(gecikme, 2), akim_ma=round(float(w.mean() * 1000), 2),
                          dalga=[round(float(a * 1000), 2) for a in w[-1880::4]],   # son ~1 s
-                         alarm=sinif not in ("saglikli", "belirsiz"), zaman=time.time(),
+                         alarm=sinif not in ("saglikli", "belirsiz", "motor_duruyor"), zaman=time.time(),
                          sayac=durum["sayac"] + 1)
         print(f"{time.strftime('%H:%M:%S')}  {ETIKET.get(sinif, sinif):12s} "
               + "  ".join(f"{s}={q:.2f}" for s, q in zip(siniflar, p))
@@ -120,10 +123,10 @@ canvas{width:100%;height:180px;background:#111827;border-radius:12px;margin-top:
 <canvas id="c" width="900" height="180"></canvas>
 <div class="bilgi"><span id="akim"></span><span id="gec"></span><span id="hiz"></span></div>
 </main><script>
-const AD={saglikli:"Sağlıklı",dengesizlik:"Dengesizlik",asiri_yuk:"Aşırı yük",belirsiz:"Belirsiz"};
+const AD={saglikli:"Sağlıklı",dengesizlik:"Dengesizlik",asiri_yuk:"Aşırı yük",belirsiz:"Belirsiz",motor_duruyor:"Motor duruyor"};
 async function yenile(){try{const d=await (await fetch("/durum")).json();
  const e=document.getElementById("durum");e.textContent=AD[d.sinif]||d.sinif;
- e.className=d.sinif==="saglikli"?"saglikli":d.sinif==="belirsiz"?"belirsiz":d.sinif==="-"?"yok":"ariza";
+ e.className=d.sinif==="saglikli"?"saglikli":d.sinif==="belirsiz"?"belirsiz":(d.sinif==="-"||d.sinif==="motor_duruyor")?"yok":"ariza";
  document.getElementById("olas").innerHTML=Object.entries(d.olasiliklar).map(([k,v])=>
   `<div class="satir"><span class="ad">${AD[k]||k}</span><div class="cubuk"><div class="dolgu" style="width:${v*100}%"></div></div><span class="deger">${(v*100).toFixed(0)}%</span></div>`).join("");
  document.getElementById("akim").textContent=`Ortalama akım: ${d.akim_ma} mA`;
