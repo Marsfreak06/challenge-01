@@ -102,7 +102,13 @@ Yorum:
 
 ## Demo videosu
 
-[YouTube bağlantısı (liste dışı ya da herkese açık); aynı bağlantı başvuru formunda da paylaşılır. 30–90 saniye uzunluğunda, kesintisiz ve kurgusuz canlı çalışma çekimi olmalıdır. Kart, düzenek ve modelin gerçek bir ortamda gerçek zamanlı çalışması anlaşılır biçimde gösterilmeli; test verisi olarak sunulan içeriğin modelin başarımında avantaj yaratmadığı gösterilmelidir. Anlatım ya da altyazı eklenebilir.]
+**▶ https://www.youtube.com/watch?v=EFga_6Wh4gE** (liste dışı, 33 sn)
+
+- Tek çekim, kesintisiz ve kurgusuz. Yalnızca seslendirme ve altyazı sonradan eklendi; görüntü değiştirilmedi.
+- Ekrandaki akım INA219 sensöründen canlı gelir (panelde kaynak `CANLI: INA219` yazar); test seti kayıtları kullanılmaz.
+- Model kartın C7x hızlandırıcısında (TIDL) çalışır; tüm hesaplama kartın içinde yapılır.
+- Akış: motor sağlıklı → mil elle sıkılarak zorlanır → panel **Aşırı yük** gösterir → mil bırakılınca kısa bir geçişten sonra tekrar **Sağlıklı**.
+- Model son ~4,4 sn'lik pencereye baktığı için sınıflar arasında geçerken panelde kısa süre ara durumlar (Dengesizlik/Belirsiz) görünür; bunu videoda da açıkça söylüyoruz. Dengesizlik sınıfı bu videoda ayrıca gösterilmemiştir.
 
 ## Bu yarışmadaki katkı
 
