@@ -26,6 +26,8 @@ Fabrikalardaki elektrik motorlarında arızalar çoğunlukla aniden ortaya çık
 
 ![Düzenek](docs/duzenek.jpg)
 
+*Soldan sağa: redüktörlü DC motor, 3.7V LiPo pil, INA219 modülü (yeşil klemens: VIN+/VIN−, akım bu iki uç arasındaki şönt dirençten ölçülür) ve T3 Gemstone O1. INA219, kartın 40 pinli başlığına I2C, besleme ve GND kablolarıyla bağlıdır.*
+
 ## Kurulum ve çalıştırma
 
 Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) + t3-gem-o1-edgeai 11.0.
